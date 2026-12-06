@@ -1,0 +1,85 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #8CB176;
+}
+
+/* ===== 2. Barre du haut ===== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 30px;
+  background: #B4BFC4;
+}
+
+header img {
+  height: 70px;
+  width: auto;
+}
+
+header h1 {
+  flex: 1;
+  text-align: center;
+  font-size: 36px;
+  font-weight: 500;
+  font-style: italic;
+}
+
+/* ===== 3. Grille des cartes ===== */
+main {
+  display: grid;
+  grid-template-columns: repeat(3, 250px);
+  justify-content: space-between;
+  row-gap: 70px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px 30px;
+}
+
+/* ===== 4. Une carte ===== */
+.carte {
+  background: #B4BFC4;
+  min-height: 300px;
+  font-style: italic;
+}
+
+.carte img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.carte h2 {
+  font-size: 20px;
+  padding: 8px 10px;
+}
+
+.carte p {
+  font-size: 15px;
+  padding: 0 10px 10px;
+}
+
+.carte:nth-child(7) {
+  grid-column: 2;
+}
+
+/* ===== 5. Bouton retour ===== */
+.a {
+  align-self: flex-start;
+  padding: 14px 30px;
+  background: #375E1F;
+  color: white;
+  text-decoration: none;
+  border-radius: 30px;
+  font-weight: bold;
+  font-style: italic;
+  font-size: 18px
+
+} 

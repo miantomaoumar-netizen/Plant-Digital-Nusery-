@@ -1,0 +1,120 @@
+* {                         /* * = tous les éléments */
+  margin: 0;                
+  padding: 0;               
+  box-sizing: border-box;   
+}
+
+body {
+  font-family: 'Inter', sans-serif; /* la police de ta maquette */
+  min-height: 100vh;        /* au moins toute la hauteur de l'écran */
+  display: flex;            /* active le rangement souple */
+  flex-direction: column;   /* l'un sous l'autre */
+}
+
+header {
+  background: #B4BFC4;     
+  display: flex;            /* logo et titre côte à côte */
+  align-items: center;      /* alignés au milieu */
+  gap: 60px;                /* espace entre les deux */
+  padding: 10px 30px;       
+}
+
+header img {
+  height: 70px;
+  width: auto;             /* taille du logo */
+}
+
+h1 {
+  font-size: 36px;          /* taille du titre */
+  font-style: italic;       /* penché */
+  font-weight: 500;         /* un peu épais */
+}
+
+main {
+  flex: 1;                  /* prend toute la place restante */
+  background: #9dba7a;      /* le vert */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* frise en haut, bouton en bas */
+  gap: 15px;
+  padding: 20px 0 20px;        /* espace en haut seulement */
+}
+
+.frise {
+  display: grid;                         /* un tableau invisible */
+  grid-template-columns: repeat(7, 1fr); /* 7 colonnes égales */
+  position: relative;                    /* repère pour la ligne */
+}
+
+.frise::before {            /* dessine la ligne horizontale */
+  content: "";              /* obligatoire pour qu'elle existe */
+  position: absolute;       /* on la place où on veut */
+  top: 50%;                 /* au milieu */
+  left: 0;                  /* commence à gauche */
+  width: 100%;              /* va jusqu'au bout */
+  height: 2px;              /* épaisseur */
+  background: #1f3310;    /* vert très foncé */
+}
+
+.etape {
+  display: grid;
+  grid-template-rows: 100px 70px 70px 70px 100px; /* 5 étages : boîte, trait, rond, trait, boîte */
+  justify-items: center;    /* tout centré */
+  position: relative;       /* passe au-dessus de la ligne */
+  transition: transform 0.7s ease;
+}
+.etape:hover{
+  transform: scale(1.05)
+}
+
+.etape p {                  /* les rectangles */
+  width: 95%;
+  height: 100%;
+  background: #B4BFC4;
+  display: flex;
+  align-items: center;      /* texte centré en hauteur */
+  justify-content: center;  /* et en largeur */
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(11px, 1.4vw, 22px); /* grandit avec l'écran */
+}
+
+.etape span {               /* les ronds */
+  grid-row: 3;              /* toujours à l'étage du milieu */
+  width: 70%;
+  max-width: 120px;
+  height: 100%;
+  background: white;
+  border-radius: 50%;       /* transforme en ovale */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.haut p { grid-row: 1; }    /* rectangle à l'étage 1 */
+.bas p  { grid-row: 5; }    /* rectangle à l'étage 5 */
+
+.etape::after {             /* les petits traits blancs */
+  content: "";
+  width: 3px;               /* trait fin */
+  height: 100%;
+  background: white;
+  grid-column: 1;
+}
+
+.haut::after { grid-row: 2; } /* trait au-dessus du rond */
+.bas::after  { grid-row: 4; } /* trait sous le rond */
+
+.retour {
+  align-self: flex-start;   /* collé à gauche */
+  background: #3d6b1f;      
+  color: white;
+  text-decoration: none;    /* pas de soulignement */
+  font-weight: 700;
+  font-style: italic;
+  font-size: 18px;
+  padding: 10px 24px;
+  border-radius: 30px;      /* coins arrondis */
+}
+
